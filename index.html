@@ -5,169 +5,571 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compra do Mês: lista de mercado e promoções</title>
 <meta name="description" content="Lista de mercado e promoções perto de você. Gratuito e sem cadastro.">
-<meta name="theme-color" content="#2A7C5C">
+<meta name="theme-color" content="#F8F7F2">
 <meta name="color-scheme" content="light">
+<link rel="canonical" href="https://devcarlosalexandre.github.io/">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" href="manrope-800.ttf" as="font" type="font/ttf" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://devcarlosalexandre.github.io/">
 <meta property="og:title" content="Compra do Mês: Lista+Promoções">
 <meta property="og:description" content="Lista de mercado e promoções perto de você. Gratuito e sem cadastro.">
 <style>
-  /* Mesmas cores do app (lib/app/core/theme/tokens.dart). Só tema claro,
-     letra grande e nenhuma altura fixa em texto, como no aplicativo. */
+  /* Mesma letra e mesmas cores do app (assets/fonts e
+     lib/app/core/theme/tokens.dart). Só tema claro, letra grande e nenhuma
+     altura fixa em texto, como no aplicativo. Nada é carregado de fora. */
+  @font-face { font-family: Manrope; font-weight: 500; font-display: swap; src: url(manrope-500.ttf) format("truetype"); }
+  @font-face { font-family: Manrope; font-weight: 700; font-display: swap; src: url(manrope-700.ttf) format("truetype"); }
+  @font-face { font-family: Manrope; font-weight: 800; font-display: swap; src: url(manrope-800.ttf) format("truetype"); }
+
   :root {
     --papel: #F8F7F2;
     --cartao: #FFFFFF;
     --linha: #E0DBCE;
+    --divisoria: #EFEBE0;
     --tinta: #1F2D27;
     --apoio: #4A5A52;
+    --fraco: #5F6E66;
     --verde: #256B50;
+    --verde-solido: #2A7C5C;
+    --verde-fundo: #EAF4EE;
+    --verde-borda: #D7E7DD;
+    --verde-barra: #BBD8C8;
     --ambar: #F2B01E;
     --ambar-sombra: #D4941A;
+    --ambar-fundo: #FDF6E4;
+    --ambar-borda: #EBD9A8;
+    --ambar-tinta: #7A5604;
+    --caixa: #8E9A92;
+    --sombra: 0 24px 50px -28px rgba(31, 45, 39, 0.4);
   }
-  * { box-sizing: border-box; }
-  html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 112.5%; -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     margin: 0;
     background: var(--papel);
     color: var(--tinta);
     font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 500;
     line-height: 1.5;
   }
-  .miolo { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
-
-  .topo { padding: 3rem 0 2.5rem; }
-  .icone {
-    display: block;
-    width: 6rem;
-    height: 6rem;
-    border-radius: 22%;
-    box-shadow: 0 6px 18px rgba(31, 45, 39, 0.18);
-  }
-  h1 {
-    margin: 1.5rem 0 0;
-    font-size: 2.6rem;
-    font-weight: 800;
-    line-height: 1.1;
-    text-wrap: balance;
-  }
-  .chamada {
-    margin: 0.75rem 0 0;
-    font-size: 1.3rem;
-    line-height: 1.4;
-    text-wrap: balance;
-  }
-  .botao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 68px;
-    margin-top: 1.75rem;
-    padding: 0.75rem 1.75rem;
-    border-radius: 15px;
-    background: var(--ambar);
-    box-shadow: 0 4px 0 var(--ambar-sombra);
-    color: var(--tinta);
-    font-size: 1.2rem;
-    font-weight: 800;
-    text-align: center;
-    text-decoration: none;
-  }
-  .botao:hover { filter: brightness(1.04); }
-  .botao:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ambar-sombra); }
-  .nota { margin: 1rem 0 0; color: var(--apoio); }
-
-  .abertura { margin: 0 0 1.5rem; font-size: 1.1rem; }
-  .cartoes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .cartoes li {
-    padding: 1.25rem 1.25rem 1.35rem;
-    border: 1px solid var(--linha);
-    border-radius: 18px;
-    background: var(--cartao);
-  }
-  h2 {
-    margin: 0 0 0.4rem;
-    color: var(--verde);
-    font-size: 1.25rem;
-    font-weight: 800;
-    line-height: 1.25;
-  }
-  .cartoes p { margin: 0; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; }
+  svg.ico { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .miolo { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2rem); }
   .junto { white-space: nowrap; }
+  .pular { position: absolute; left: -999rem; }
+  .pular:focus { left: 1rem; top: 1rem; z-index: 20; padding: 1rem; background: var(--cartao); border-radius: 12px; }
+  :focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 8px; }
 
-  .rodape {
-    margin-top: 2.5rem;
-    padding: 0.75rem 0 2.5rem;
-    border-top: 1px solid var(--linha);
-    color: var(--apoio);
+  /* Botões: o principal é o âmbar com relevo do app. */
+  .botao, .contorno {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 68px; padding: 0.75rem 1.6rem; border-radius: 15px;
+    font-size: 1.15rem; font-weight: 800; text-align: center; text-decoration: none;
   }
-  .rodape a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 56px;
-    color: var(--verde);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .rodape p { margin: 0; }
+  .botao { background: var(--ambar); color: var(--tinta); box-shadow: 0 4px 0 var(--ambar-sombra); }
+  .botao:hover { filter: brightness(1.05); }
+  .botao:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ambar-sombra); }
+  .botao:focus-visible, .contorno:focus-visible { border-radius: 15px; }
+  .contorno { background: var(--cartao); border: 1.5px solid #CFC8B6; color: #3C4C44; }
+  .contorno:hover { background: var(--verde-fundo); border-color: var(--verde-borda); }
+  .botao.menor { min-height: 56px; padding: 0.5rem 1.15rem; font-size: 1rem; box-shadow: 0 3px 0 var(--ambar-sombra); }
 
-  a:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
-  .botao:focus-visible { border-radius: 15px; }
-
+  /* Barra do topo */
+  .barra { position: sticky; top: 0; z-index: 10; background: rgba(248, 247, 242, 0.93); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+  .barra .miolo { display: flex; align-items: center; gap: 1rem; min-height: 4.4rem; }
+  .marca { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 56px; font-size: 1.15rem; font-weight: 800; text-decoration: none; }
+  .marca img { width: 2.5rem; height: 2.5rem; border-radius: 24%; }
+  .menu { display: none; margin-left: auto; gap: 0.25rem; }
+  .menu a { display: inline-flex; align-items: center; min-height: 56px; padding: 0 0.8rem; border-radius: 12px; font-weight: 700; text-decoration: none; color: var(--apoio); }
+  .menu a:hover { color: var(--verde); background: var(--verde-fundo); }
+  .barra .botao { margin-left: auto; }
+  @media (min-width: 62rem) { .menu { display: flex; } .barra .botao { margin-left: 0.5rem; } }
   @media (max-width: 30rem) {
-    .topo { padding-top: 2rem; }
-    h1 { font-size: 2.1rem; }
-    .botao { display: flex; }
+    .barra .miolo { gap: 0.6rem; }
+    .marca { gap: 0.55rem; font-size: 1rem; }
+    .marca img { width: 2.2rem; height: 2.2rem; }
+    .botao.menor { padding-inline: 0.95rem; }
+    .so-largo { display: none; }
   }
+  @media (max-width: 19rem) { .barra .marca span { display: none; } }
+
+  /* Abertura */
+  .abre { overflow: clip; padding: clamp(2rem, 5vw, 4rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+  .abre-grade { display: grid; gap: clamp(2.5rem, 6vw, 4rem); align-items: center; }
+  @media (min-width: 58rem) { .abre-grade { grid-template-columns: 1.08fr 0.92fr; } }
+  .etiqueta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--verde-fundo); border: 1px solid var(--verde-borda); color: var(--verde); font-size: 0.9rem; font-weight: 800; }
+  .etiqueta svg.ico { width: 1.2rem; height: 1.2rem; }
+  h1 { margin-top: 1.1rem; font-size: clamp(2.2rem, 5.4vw, 3.5rem); font-weight: 800; line-height: 1.08; text-wrap: balance; }
+  .grifo { background-image: linear-gradient(var(--ambar), var(--ambar)); background-repeat: no-repeat; background-size: 100% 0.32em; background-position: 0 90%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .chamada { margin-top: 1.25rem; max-width: 33rem; font-size: clamp(1.15rem, 2.2vw, 1.3rem); line-height: 1.45; color: var(--apoio); }
+  .acoes { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.9rem; }
+  .fatos { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.6rem; color: var(--apoio); font-weight: 700; }
+  .fatos li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .fatos svg.ico { width: 1.3rem; height: 1.3rem; color: var(--verde-solido); stroke-width: 2.6; }
+  @media (max-width: 34rem) { .acoes > * { flex: 1 1 100%; } .botao, .contorno { padding-inline: 1rem; font-size: 1.05rem; } }
+
+  .palco { position: relative; display: grid; place-items: center; padding: 1rem 0; }
+  .palco::before { content: ""; position: absolute; inset: 6% 2% 4%; border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; background: var(--verde-fundo); }
+  .tag { justify-self: start; padding: 0.05rem 0.5rem; border-radius: 6px; background: var(--ambar); color: var(--tinta); font-size: 0.72rem; font-weight: 800; }
+
+  /* Celular desenhado. Medidas em px de propósito: é uma ilustração e não
+     deve crescer com a letra da página. */
+  .fone { position: relative; z-index: 1; width: min(286px, 76vw); border: 9px solid var(--tinta); border-radius: 40px; background: var(--papel); box-shadow: 0 34px 60px -26px rgba(31, 45, 39, 0.55); font-size: 11.5px; line-height: 1.3; color: var(--tinta); }
+  .fone small { display: block; color: var(--fraco); font-size: 10px; font-weight: 500; }
+  .f-status { display: flex; justify-content: space-between; align-items: center; padding: 9px 18px 4px; font-size: 10px; font-weight: 800; }
+  .f-status i { width: 34px; height: 9px; border-radius: 9px; background: var(--tinta); }
+  .f-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 12px 0; }
+  .f-chip { padding: 5px 9px; border: 1px solid #CFC8B6; border-radius: 9px; background: var(--cartao); font-size: 10px; font-weight: 700; color: #3C4C44; }
+  .f-titulo { padding: 8px 12px 0; font-size: 16px; font-weight: 800; }
+  .f-cab .f-titulo { padding: 0; }
+  .f-prim { margin: 10px 12px 4px; padding: 10px; border-radius: 10px; background: var(--ambar); box-shadow: 0 3px 0 var(--ambar-sombra); text-align: center; font-size: 12px; font-weight: 800; }
+  .f-lista { margin: 10px 12px 0; border: 1px solid var(--linha); border-radius: 13px; background: var(--cartao); }
+  .f-item { display: grid; grid-template-columns: auto 1fr auto; gap: 9px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--divisoria); }
+  .f-item:first-child { border-top: 0; }
+  .f-item b { font-weight: 700; }
+  .f-item > span { font-weight: 700; }
+  .f-cx { display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid var(--caixa); border-radius: 6px; }
+  .f-item.ok .f-cx { border-color: var(--verde-solido); background: var(--verde-solido); }
+  .f-item.ok .f-cx::after { content: ""; width: 5px; height: 10px; margin-top: -2px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .f-item.ok b, .f-item.ok > span { color: var(--fraco); text-decoration: line-through; }
+  .f-selo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 6px 8px; border: 1px solid var(--ambar-borda); border-radius: 9px; background: var(--ambar-fundo); color: var(--ambar-tinta); font-size: 10px; font-weight: 700; }
+  .f-selo .tag { font-size: 9px; }
+  .f-selo small { flex-basis: 100%; color: var(--ambar-tinta); }
+  .f-barra { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: 12px; padding: 10px 12px 14px; border-top: 1px solid var(--linha); border-radius: 0 0 30px 30px; background: var(--cartao); }
+  .f-barra b { font-size: 14px; font-weight: 800; }
+  .f-barra div:first-child b { color: var(--verde); }
+  .f-fim { grid-column: 1 / -1; padding: 9px; border-radius: 10px; background: var(--verde-solido); color: #fff; text-align: center; font-weight: 800; }
+  /* Na abertura, a linha em promoção e o total "saltam" para fora do
+     celular. Ficam no fluxo da tela desenhada, então não dependem da
+     largura da página. */
+  .f-item.salta { position: relative; z-index: 3; margin: 4px -8px 4px -44px; padding: 11px 12px; border: 1.5px solid var(--ambar-borda); border-radius: 15px; background: var(--cartao); box-shadow: 0 18px 34px -14px rgba(31, 45, 39, 0.5); font-size: 13px; }
+  .f-item.salta + .f-item { border-top: 0; }
+  .f-item.salta .f-cx { width: 23px; height: 23px; }
+  .f-item.salta .f-selo { font-size: 11px; }
+  .f-item.salta .f-selo .tag { font-size: 10px; }
+  .f-item.salta small { font-size: 11px; }
+  .f-barra .salta { position: relative; z-index: 3; margin: -9px -40px -5px -4px; padding: 8px 12px; border: 1px solid var(--linha); border-radius: 14px; background: var(--cartao); box-shadow: 0 18px 34px -14px rgba(31, 45, 39, 0.5); }
+  .f-barra .salta b { font-size: 18px; }
+  .f-faixa { margin: 10px 12px 0; padding: 8px 10px; border: 1px solid var(--ambar-borda); border-radius: 11px; background: var(--ambar-fundo); color: var(--ambar-tinta); font-weight: 700; }
+  .f-busca { display: flex; align-items: center; gap: 7px; margin: 9px 12px 0; padding: 8px 10px; border: 1px solid #CFC8B6; border-radius: 11px; background: #FBFAF6; color: var(--fraco); }
+  .f-busca svg.ico { width: 14px; height: 14px; }
+  .f-rotulo { padding: 11px 12px 0; font-size: 10.5px; font-weight: 800; color: var(--apoio); }
+  .f-loja, .f-promo { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; margin: 6px 12px 0; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 11px; background: var(--cartao); }
+  .f-loja b, .f-promo b { font-weight: 700; }
+  .f-loja span { color: var(--fraco); font-size: 15px; font-weight: 800; }
+  .f-promo strong { grid-row: 1 / span 3; grid-column: 2; font-size: 14px; font-weight: 800; }
+  .f-promo .tag { font-size: 9px; }
+  .f-nav { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 12px; padding: 8px 4px 12px; border-top: 1px solid var(--linha); border-radius: 0 0 30px 30px; background: var(--cartao); text-align: center; font-size: 9.5px; font-weight: 700; color: var(--fraco); }
+  .f-nav span { display: grid; justify-items: center; gap: 3px; }
+  .f-nav svg.ico { width: 17px; height: 17px; }
+  .f-nav .aqui { color: var(--verde); font-weight: 800; }
+  .f-nav .aqui svg.ico { padding: 2px 10px; width: 37px; height: 21px; margin: -2px 0; border-radius: 10px; background: var(--verde-fundo); }
+
+  /* Faixas */
+  .faixa { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+  .faixa.branca { background: var(--cartao); }
+  .faixa.verde { background: var(--verde-fundo); }
+  .faixa.ambar { background: var(--ambar-fundo); }
+  .dupla { display: grid; gap: clamp(2.2rem, 5vw, 4.5rem); align-items: center; }
+  @media (min-width: 58rem) { .dupla { grid-template-columns: 1fr 1fr; } .dupla.invertida .figura { order: -1; } }
+  h2 { margin-top: 1rem; font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.12; text-wrap: balance; }
+  .lide { margin-top: 0.9rem; max-width: 34rem; font-size: 1.15rem; color: var(--apoio); }
+  .ambar .etiqueta { background: var(--cartao); border-color: var(--ambar-borda); color: var(--ambar-tinta); }
+  .verde .etiqueta { background: var(--cartao); }
+  .pontos { margin-top: 1.6rem; max-width: 34rem; }
+  .pontos li { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.9rem; padding: 1rem 0; border-top: 1px solid rgba(31, 45, 39, 0.12); }
+  .pontos li:first-child { border-top: 0; }
+  .pontos .bola { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 14px; background: var(--cartao); border: 1px solid var(--linha); color: var(--verde); }
+  .branca .pontos .bola { background: var(--verde-fundo); border-color: var(--verde-borda); }
+  .pontos strong { font-weight: 800; align-self: end; }
+  .pontos span { color: var(--apoio); }
+  .figura { display: grid; place-items: center; }
+
+  /* Quadros em tamanho real (não são celulares) */
+  .quadro { width: min(100%, 25rem); padding: 1.25rem; border: 1px solid var(--linha); border-radius: 28px; background: var(--cartao); box-shadow: var(--sombra); }
+  .linha-item { display: grid; grid-template-columns: auto 1fr auto; gap: 0.2rem 0.85rem; align-items: center; padding: 0.9rem 0; border-top: 1px solid var(--divisoria); }
+  .linha-item:first-child { border-top: 0; padding-top: 0.2rem; }
+  .linha-item .cx { grid-row: 1 / span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border: 2.5px solid var(--caixa); border-radius: 0.55rem; }
+  .linha-item.ok .cx { border-color: var(--verde-solido); background: var(--verde-solido); }
+  .linha-item.ok .cx::after { content: ""; width: 0.5rem; height: 1rem; margin-top: -0.2rem; border: solid #fff; border-width: 0 0.22rem 0.22rem 0; transform: rotate(45deg); }
+  .linha-item b { font-weight: 800; }
+  .linha-item .valor { grid-row: 1 / span 2; grid-column: 3; font-weight: 800; }
+  .linha-item small { grid-column: 2; color: var(--fraco); font-size: 0.85rem; }
+  .linha-item.ok b, .linha-item.ok .valor { color: var(--fraco); text-decoration: line-through; }
+  .totais { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.4rem; padding: 1rem; border-radius: 18px; background: var(--papel); border: 1px solid var(--linha); }
+  .totais small { display: block; color: var(--apoio); font-size: 0.8rem; font-weight: 700; }
+  .totais b { font-size: clamp(1rem, 5.2vw, 1.45rem); font-weight: 800; line-height: 1.3; white-space: nowrap; }
+  .totais div:first-child b { color: var(--verde); }
+
+  .gasto { padding: 1.1rem 1.2rem; border: 1px solid var(--verde-borda); border-radius: 18px; background: var(--verde-fundo); }
+  .gasto small { display: block; color: var(--apoio); font-weight: 700; }
+  .gasto b { display: block; font-size: 2rem; font-weight: 800; line-height: 1.2; color: var(--verde); }
+  .grafico { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; align-items: end; height: 9.5rem; margin-top: 1.2rem; padding: 0 0.3rem; }
+  .grafico i { display: block; border-radius: 8px 8px 3px 3px; background: var(--verde-barra); }
+  .grafico i.atual { background: var(--verde-solido); }
+  .meses { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; margin-top: 0.4rem; padding: 0 0.3rem; text-align: center; color: var(--fraco); font-size: 0.8rem; font-weight: 700; }
+  .meses .atual { color: var(--verde); font-weight: 800; }
+  .compra { display: grid; grid-template-columns: 1fr auto; gap: 0 0.8rem; align-items: center; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--divisoria); }
+  .compra b { font-weight: 800; }
+  .compra small { color: var(--fraco); font-size: 0.85rem; }
+  .compra span { grid-row: 1 / span 2; grid-column: 2; font-weight: 800; }
+
+  /* Demonstração do tamanho das letras */
+  .demo-titulo { font-weight: 800; }
+  .segmento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-top: 0.6rem; padding: 0.3rem; border: 1px solid var(--linha); border-radius: 16px; background: var(--papel); }
+  .segmento button { min-height: 56px; border: 0; border-radius: 12px; background: transparent; color: var(--apoio); font: inherit; font-weight: 800; cursor: pointer; }
+  .segmento button[aria-pressed="true"] { background: var(--verde-solido); color: #fff; }
+  .demo { --escala: 1; margin-top: 1rem; padding: 1rem; border: 1px solid var(--linha); border-radius: 18px; font-size: calc(1rem * var(--escala)); transition: font-size 0.15s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .demo { transition: none; } }
+  .demo .topo { display: grid; grid-template-columns: auto 1fr; gap: 0.1em 0.8em; align-items: center; }
+  .demo .cx { grid-row: 1 / span 2; width: 2em; height: 2em; border: 0.14em solid var(--caixa); border-radius: 0.5em; }
+  .demo b { font-weight: 800; }
+  .demo small { color: var(--fraco); font-size: 0.85em; }
+  .demo .acoes-item { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 0.8em; }
+  .demo .acoes-item span { padding: 0.55em 1em; border: 1.5px solid #CFC8B6; border-radius: 0.8em; font-weight: 800; color: #3C4C44; }
+  .demo .acoes-item span + span { border-color: #E4C2BE; color: #A5261E; }
+  .demo-nota { margin-top: 0.8rem; color: var(--fraco); font-size: 0.9rem; }
+
+  /* E tem mais */
+  .centro { max-width: 40rem; margin: 0 auto; text-align: center; }
+  .centro h2 { margin-top: 0; }
+  .grade { display: grid; gap: 0.9rem; margin-top: 2.2rem; }
+  @media (min-width: 40rem) { .grade { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 62rem) { .grade { grid-template-columns: repeat(3, 1fr); } }
+  .grade li { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.9rem; padding: 1.2rem; border: 1px solid var(--linha); border-radius: 18px; background: var(--cartao); }
+  .grade .bola { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 14px; background: var(--verde-fundo); color: var(--verde); }
+  .grade strong { font-weight: 800; align-self: end; }
+  .grade span { color: var(--apoio); }
+
+  /* Dúvidas */
+  .duvidas { max-width: 46rem; margin: 2.2rem auto 0; display: grid; gap: 0.7rem; }
+  .duvidas details { border: 1px solid var(--linha); border-radius: 18px; background: var(--papel); }
+  .duvidas summary { display: flex; align-items: center; gap: 0.9rem; min-height: 64px; padding: 0.8rem 1.2rem; font-weight: 800; cursor: pointer; list-style: none; border-radius: 18px; }
+  .duvidas summary::-webkit-details-marker { display: none; }
+  .duvidas summary::before { content: "+"; flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: var(--verde-fundo); color: var(--verde); font-size: 1.3rem; line-height: 1; }
+  .duvidas details[open] summary::before { content: "–"; }
+  .duvidas details p { padding: 0 1.2rem 1.2rem 4.1rem; color: var(--apoio); }
+  .duvidas a { color: var(--verde); font-weight: 700; text-underline-offset: 0.2em; }
+  @media (max-width: 30rem) { .duvidas details p { padding-left: 1.2rem; } }
+
+  /* Chamada final e rodapé */
+  .final { text-align: center; }
+  .final img { width: 5rem; height: 5rem; border-radius: 22%; box-shadow: 0 10px 24px rgba(31, 45, 39, 0.2); }
+  .final h2 { margin-top: 1.4rem; }
+  .final p { margin-top: 0.7rem; font-size: 1.15rem; color: var(--apoio); }
+  .final .botao { margin-top: 1.7rem; }
+  .rodape { padding: 2.2rem 0 2.6rem; border-top: 1px solid var(--linha); color: var(--apoio); }
+  .rodape .miolo { display: grid; gap: 1.2rem; }
+  @media (min-width: 48rem) { .rodape .miolo { grid-template-columns: 1fr auto; align-items: start; } }
+  .rodape nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .rodape nav a { display: inline-flex; align-items: center; min-height: 56px; color: var(--verde); font-weight: 700; text-underline-offset: 0.2em; }
+  .miudo { margin-top: 0.6rem; font-size: 0.85rem; color: var(--fraco); max-width: 38rem; }
 </style>
 </head>
 <body>
 
-<header class="topo">
+<!-- Ícones usados na página (um desenho só, repetido com <use>). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-certo" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 11.2V4.5A1.5 1.5 0 0 1 4.5 3h6.7a1.5 1.5 0 0 1 1 .4l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.7 6.7a1.5 1.5 0 0 1-2.1 0l-8.3-8.3a1.5 1.5 0 0 1-.4-1z"/><circle cx="7.8" cy="7.8" r="1.3"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/></symbol>
+  <symbol id="i-quadrado" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.4h4.4"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-barras" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7"/></symbol>
+  <symbol id="i-letras" viewBox="0 0 24 24"><path d="M3 19l5-13h1l5 13M4.9 14.5h7.2M16 19v-5.5a2.5 2.5 0 0 1 5 0V19M21 16.5h-2.6a1.7 1.7 0 0 0 0 3.4c1.5 0 2.6-1 2.6-2.4"/></symbol>
+  <symbol id="i-botao" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="3.5"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-corredor" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></symbol>
+  <symbol id="i-planilha" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-semrede" viewBox="0 0 24 24"><path d="M3 3l18 18M8.6 16.4a5 5 0 0 1 6.3-.5M5.2 12.9a10 10 0 0 1 3.3-2.2M12.3 9a10 10 0 0 1 6.5 3.9M12 20h.01"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="barra">
   <div class="miolo">
-    <img class="icone" src="icon.svg" width="108" height="108" alt="">
-    <h1>Compra do Mês</h1>
-    <p class="chamada">Lista de mercado e promoções perto de você. Gratuito e sem cadastro.</p>
-    <a class="botao" href="https://play.google.com/store/apps/details?id=com.devcarlosalexandre.mylist">Baixar na Google Play</a>
-    <p class="nota">Para celulares Android.</p>
+    <a class="marca" href="#" aria-label="Compra do Mês, início da página">
+      <img src="icon.svg" width="45" height="45" alt="">
+      <span>Compra do Mês</span>
+    </a>
+    <nav class="menu" aria-label="Seções da página">
+      <a href="#promocoes">Promoções</a>
+      <a href="#caixa">No caixa</a>
+      <a href="#gastos">Gastos</a>
+      <a href="#facil">Fácil de usar</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao menor" href="https://play.google.com/store/apps/details?id=com.devcarlosalexandre.mylist">Baixar<span class="so-largo">&nbsp;o app</span></a>
   </div>
 </header>
 
-<main class="miolo">
-  <p class="abertura">Compra do Mês é a sua lista de mercado com as promoções da cidade dentro dela. Você monta a lista, marca o que vai pondo no carrinho e vê o total antes de chegar ao caixa. Gratuito, sem cadastro, e a lista funciona sem internet.</p>
+<main id="conteudo">
 
-  <ul class="cartoes">
-    <li>
+<section class="abre">
+  <div class="miolo abre-grade">
+    <div>
+      <p class="etiqueta"><svg class="ico"><use href="#i-lista"/></svg> Para celulares Android</p>
+      <h1>Sua lista de mercado, com as <span class="grifo">promoções perto de você</span></h1>
+      <p class="chamada">Você monta a lista, marca o que vai pondo no carrinho e vê o total antes de chegar ao caixa.</p>
+      <div class="acoes">
+        <a class="botao" href="https://play.google.com/store/apps/details?id=com.devcarlosalexandre.mylist"><svg class="ico"><use href="#i-baixar"/></svg> Baixar na Google Play</a>
+        <a class="contorno" href="#promocoes">Ver como funciona</a>
+      </div>
+      <ul class="fatos">
+        <li><svg class="ico"><use href="#i-certo"/></svg> Gratuito</li>
+        <li><svg class="ico"><use href="#i-certo"/></svg> Sem cadastro</li>
+        <li><svg class="ico"><use href="#i-certo"/></svg> A lista funciona sem internet</li>
+      </ul>
+    </div>
+
+    <div class="palco" aria-hidden="true">
+      <div class="fone">
+        <div class="f-status"><span>9:41</span><i></i></div>
+        <div class="f-cab"><span class="f-chip">‹ Voltar</span><span class="f-chip">Opções</span></div>
+        <div class="f-titulo">Compras do mês<small>3 de 5 no carrinho</small></div>
+        <div class="f-prim">+ Adicionar item</div>
+        <div class="f-lista">
+          <div class="f-item ok"><i class="f-cx"></i><div><b>Arroz 5 kg</b><small>1 un</small></div><span>R$ 27,90</span></div>
+          <div class="f-item ok"><i class="f-cx"></i><div><b>Feijão carioca 1 kg</b><small>2 un</small></div><span>R$ 16,98</span></div>
+          <div class="f-item ok"><i class="f-cx"></i><div><b>Café 500 g</b><small>1 un</small></div><span>R$ 18,90</span></div>
+          <div class="f-item salta"><i class="f-cx"></i><div><b>Leite integral 1 L</b><small>6 un</small></div><span>R$ 32,94</span>
+            <div class="f-selo"><span class="tag">Promoção</span> R$ 4,79 · Mercado do Bairro<small>ver mais 2 promoções</small></div>
+          </div>
+          <div class="f-item"><i class="f-cx"></i><div><b>Sabão em pó 1,6 kg</b><small>1 un</small></div><span>R$ 21,90</span></div>
+        </div>
+        <div class="f-barra">
+          <div><small>Já no carrinho</small><b>R$ 63,78</b></div>
+          <div class="salta"><small>Total previsto</small><b>R$ 118,62</b></div>
+          <div class="f-fim">Finalizar compra</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa verde" id="promocoes">
+  <div class="miolo dupla">
+    <div>
+      <p class="etiqueta"><svg class="ico"><use href="#i-etiqueta"/></svg> Promoções</p>
       <h2>Promoções perto de você</h2>
-      <p>Escolha a sua cidade e veja as promoções dos mercados participantes: preço, loja e validade. Os itens da sua lista que estão em promoção ganham um selo.</p>
-    </li>
-    <li>
+      <p class="lide">Escolha a sua cidade e veja as promoções dos mercados participantes: preço, loja e validade.</p>
+      <ul class="pontos">
+        <li><span class="bola"><svg class="ico"><use href="#i-etiqueta"/></svg></span><strong>Selo nos itens da sua lista</strong><span>Os itens da sua lista que estão em promoção ganham um selo. Quando mais de um mercado tem o produto, você escolhe qual vale.</span></li>
+        <li><span class="bola"><svg class="ico"><use href="#i-mais"/></svg></span><strong>Da promoção para a lista</strong><span>Toque numa promoção e coloque o produto na lista já com o preço.</span></li>
+        <li><span class="bola"><svg class="ico"><use href="#i-local"/></svg></span><strong>Distância até a loja</strong><span>Com a sua permissão, o app mostra a distância até cada loja.</span></li>
+      </ul>
+    </div>
+    <div class="figura" aria-hidden="true">
+      <div class="fone">
+        <div class="f-status"><span>9:41</span><i></i></div>
+        <div class="f-cab"><div class="f-titulo">Promoções<small>Balsas (MA)</small></div><span class="f-chip">Atualizar</span></div>
+        <div class="f-faixa">2 itens da sua lista em promoção — em 1 loja perto de você</div>
+        <div class="f-busca"><svg class="ico"><use href="#i-lupa"/></svg> Ex.: arroz, café, sabão</div>
+        <div class="f-rotulo">3 lojas com promoções</div>
+        <div class="f-loja"><div><b>Mercado do Bairro</b><small>132 promoções · 2,5 km</small></div><span>›</span></div>
+        <div class="f-loja"><div><b>Mercado da Praça</b><small>98 promoções · 3,1 km</small></div><span>›</span></div>
+        <div class="f-rotulo">Todas as promoções</div>
+        <div class="f-promo"><b>Leite integral 1 L</b><strong>R$ 4,79</strong><span class="tag">Promoção</span><small>Mercado do Bairro · 2,5 km</small></div>
+        <div class="f-promo"><b>Café torrado 500 g</b><strong>R$ 15,90</strong><span class="tag">Promoção</span><small>Mercado da Praça · 3,1 km</small></div>
+        <div class="f-nav">
+          <span><svg class="ico"><use href="#i-lista"/></svg>Listas</span>
+          <span class="aqui"><svg class="ico"><use href="#i-etiqueta"/></svg>Promoções</span>
+          <span><svg class="ico"><use href="#i-relogio"/></svg>Histórico</span>
+          <span><svg class="ico"><use href="#i-ajustes"/></svg>Ajustes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa branca" id="caixa">
+  <div class="miolo dupla invertida">
+    <div>
+      <p class="etiqueta"><svg class="ico"><use href="#i-nota"/></svg> No caixa</p>
       <h2>Sem susto no caixa</h2>
-      <p>Anote quantidade e preço de cada item e veja o total previsto. No mercado, toque no quadradinho de cada item que for colocando no carrinho, e o app mostra na hora quanto já está no carrinho.</p>
-    </li>
-    <li>
+      <p class="lide">Anote quantidade e preço de cada item e veja o total previsto antes de sair de casa.</p>
+      <ul class="pontos">
+        <li><span class="bola"><svg class="ico"><use href="#i-quadrado"/></svg></span><strong>Toque no quadradinho</strong><span>No mercado, toque no quadradinho de cada item que for colocando no carrinho. Ele fica riscado no lugar.</span></li>
+        <li><span class="bola"><svg class="ico"><use href="#i-nota"/></svg></span><strong>Quanto já está no carrinho</strong><span>O app mostra na hora quanto já está no carrinho e quanto a compra toda deve custar.</span></li>
+        <li><span class="bola"><svg class="ico"><use href="#i-volta"/></svg></span><strong>O que sobrou fica na lista</strong><span>Ao terminar, a compra vai para o Histórico. O que não foi comprado continua na lista para a próxima vez.</span></li>
+      </ul>
+    </div>
+    <div class="figura" aria-hidden="true">
+      <div class="quadro">
+        <div class="linha-item ok"><i class="cx"></i><b>Arroz 5 kg</b><span class="valor">R$ 27,90</span><small>1 un</small></div>
+        <div class="linha-item ok"><i class="cx"></i><b>Café 500 g</b><span class="valor">R$ 18,90</span><small>1 un</small></div>
+        <div class="linha-item"><i class="cx"></i><b>Leite integral 1 L</b><span class="valor">R$ 32,94</span><small>6 × R$ 5,49</small></div>
+        <div class="totais">
+          <div><small>Já no carrinho</small><b>R$ 63,78</b></div>
+          <div><small>Total previsto</small><b>R$ 118,62</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa ambar" id="gastos">
+  <div class="miolo dupla">
+    <div>
+      <p class="etiqueta"><svg class="ico"><use href="#i-barras"/></svg> Gastos</p>
       <h2>Quanto você gasta por mês</h2>
-      <p>Cada compra terminada fica guardada com data, itens e valor. Veja o total do mês e dos últimos 6 meses.</p>
-    </li>
-    <li>
+      <p class="lide">O Histórico guarda as suas compras e mostra quanto foi para o mercado em cada mês.</p>
+      <ul class="pontos">
+        <li><span class="bola"><svg class="ico"><use href="#i-agenda"/></svg></span><strong>Cada compra guardada</strong><span>Cada compra terminada fica guardada com data, itens e valor.</span></li>
+        <li><span class="bola"><svg class="ico"><use href="#i-barras"/></svg></span><strong>O mês e os últimos 6 meses</strong><span>Veja o total do mês e dos últimos 6 meses, em gráfico ou em tabela.</span></li>
+      </ul>
+    </div>
+    <div class="figura" aria-hidden="true">
+      <div class="quadro">
+        <div class="gasto"><small>Você gastou em dezembro</small><b>R$ 1.065,66</b><small>em 3 compras</small></div>
+        <div class="grafico">
+          <i style="height:48%"></i><i style="height:64%"></i><i style="height:55%"></i><i style="height:81%"></i><i style="height:70%"></i><i class="atual" style="height:100%"></i>
+        </div>
+        <div class="meses"><span>jul</span><span>ago</span><span>set</span><span>out</span><span>nov</span><span class="atual">dez</span></div>
+        <div class="compra"><b>Compras do mês</b><span>R$ 512,30</span><small>12 de dezembro · 39 itens</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa branca" id="facil">
+  <div class="miolo dupla invertida">
+    <div>
+      <p class="etiqueta"><svg class="ico"><use href="#i-letras"/></svg> Fácil de usar</p>
       <h2>Fácil de usar no mercado</h2>
-      <p>Letras grandes, com três tamanhos à escolha, e botões com a palavra escrita: Abrir lista, Editar, Excluir, Voltar.</p>
-    </li>
-    <li>
-      <h2>Gratuito e sem cadastro</h2>
-      <p>Sem login, sem conta, sem <span class="junto">e-mail</span>. Suas listas ficam só no seu aparelho. O app se mantém com anúncios.</p>
-    </li>
-  </ul>
+      <p class="lide">Feito para ler de longe e acertar o toque, com o carrinho numa mão e o celular na outra.</p>
+      <ul class="pontos">
+        <li><span class="bola"><svg class="ico"><use href="#i-letras"/></svg></span><strong>Letras grandes</strong><span>Três tamanhos à escolha: Normal, Grande e Maior.</span></li>
+        <li><span class="bola"><svg class="ico"><use href="#i-botao"/></svg></span><strong>Botões com a palavra escrita</strong><span>Abrir lista, Editar, Excluir, Voltar. Nada de adivinhar o que cada desenho faz.</span></li>
+        <li><span class="bola"><svg class="ico"><use href="#i-corredor"/></svg></span><strong>Por corredor do mercado</strong><span>Agrupe os itens por corredor (hortifruti, açougue, limpeza…). O app aprende a categoria pelo que você digita.</span></li>
+      </ul>
+    </div>
+    <div class="figura">
+      <div class="quadro">
+        <p class="demo-titulo" id="rotulo-letras">Tamanho das letras</p>
+        <div class="segmento" role="group" aria-labelledby="rotulo-letras">
+          <button type="button" data-escala="1" aria-pressed="true">Normal</button>
+          <button type="button" data-escala="1.15" aria-pressed="false">Grande</button>
+          <button type="button" data-escala="1.35" aria-pressed="false">Maior</button>
+        </div>
+        <div class="demo" id="demo-letras" aria-hidden="true">
+          <div class="topo"><i class="cx"></i><b>Café 500 g</b><small>1 un · R$ 18,90</small></div>
+          <div class="acoes-item"><span>Editar</span><span>Excluir</span></div>
+        </div>
+        <p class="demo-nota">Experimente: toque num tamanho e veja a letra mudar, como nos Ajustes do app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="miolo">
+    <div class="centro">
+      <h2>E tem mais no <span class="grifo">mesmo app</span></h2>
+    </div>
+    <ul class="grade">
+      <li><span class="bola"><svg class="ico"><use href="#i-enviar"/></svg></span><strong>Enviar a lista</strong><span>Envie a lista por WhatsApp ou outro app, com ou sem preços.</span></li>
+      <li><span class="bola"><svg class="ico"><use href="#i-planilha"/></svg></span><strong>Exportar em CSV</strong><span>Exporte todas as listas em CSV para abrir numa planilha.</span></li>
+      <li><span class="bola"><svg class="ico"><use href="#i-lupa"/></svg></span><strong>Busca na lista</strong><span>Busca dentro da lista quando ela fica comprida.</span></li>
+      <li><span class="bola"><svg class="ico"><use href="#i-sol"/></svg></span><strong>Tela ligada</strong><span>Mantenha a tela ligada enquanto faz compras, se quiser.</span></li>
+      <li><span class="bola"><svg class="ico"><use href="#i-semrede"/></svg></span><strong>Sem internet</strong><span>A lista funciona sem internet. Só a aba Promoções precisa de conexão.</span></li>
+      <li><span class="bola"><svg class="ico"><use href="#i-cadeado"/></svg></span><strong>Só no seu aparelho</strong><span>Suas listas ficam só no seu aparelho. Nada do que você escreve é enviado para nós.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faixa branca" id="duvidas">
+  <div class="miolo">
+    <div class="centro">
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="duvidas">
+      <details>
+        <summary>Preciso criar uma conta?</summary>
+        <p>Não. O app não tem login nem conta, e não pede <span class="junto">e-mail</span>. É baixar e começar a lista.</p>
+      </details>
+      <details>
+        <summary>Funciona sem internet?</summary>
+        <p>A lista, sim. Só a aba Promoções precisa de internet, porque as promoções mudam todo dia.</p>
+      </details>
+      <details>
+        <summary>Em quais cidades tem promoções?</summary>
+        <p>Hoje a aba Promoções cobre Balsas (MA). Novas cidades entram conforme os mercados participam. Nas outras cidades, a lista, o total e o histórico funcionam do mesmo jeito.</p>
+      </details>
+      <details>
+        <summary>O app é pago?</summary>
+        <p>É gratuito e se mantém com anúncios. Se quiser, você assiste a um vídeo e fica um dia sem anúncios.</p>
+      </details>
+      <details>
+        <summary>Onde ficam as minhas listas?</summary>
+        <p>Só no seu aparelho. Nada do que você escreve é enviado para nós, e você pode exportar tudo quando quiser. Os detalhes estão na <a href="https://devcarlosalexandre.github.io/mylist-promos/politica-de-privacidade.html">política de privacidade</a>.</p>
+      </details>
+      <details>
+        <summary>Tem para iPhone?</summary>
+        <p>Por enquanto, só para celulares Android.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="faixa verde final">
+  <div class="miolo">
+    <img src="icon.svg" width="90" height="90" alt="">
+    <h2>Gratuito e sem cadastro</h2>
+    <p>Baixe, monte a lista e vá ao mercado.</p>
+    <a class="botao" href="https://play.google.com/store/apps/details?id=com.devcarlosalexandre.mylist"><svg class="ico"><use href="#i-baixar"/></svg> Baixar na Google Play</a>
+  </div>
+</section>
+
 </main>
 
-<footer class="miolo">
-  <div class="rodape">
-    <a href="https://devcarlosalexandre.github.io/mylist-promos/politica-de-privacidade.html">Política de privacidade</a>
-    <p>Compra do Mês é um aplicativo de Dev Carlos Alexandre.</p>
+<footer class="rodape">
+  <div class="miolo">
+    <div>
+      <a class="marca" href="#" aria-label="Compra do Mês, início da página">
+        <img src="icon.svg" width="45" height="45" alt="">
+        <span>Compra do Mês</span>
+      </a>
+      <p>Compra do Mês é um aplicativo de Dev Carlos Alexandre.</p>
+      <p class="miudo">As telas desta página são ilustrações: os produtos, as lojas e os preços mostrados são exemplos. Google Play é uma marca da Google LLC.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <a href="https://devcarlosalexandre.github.io/mylist-promos/politica-de-privacidade.html">Política de privacidade</a>
+      <a href="https://play.google.com/store/apps/details?id=com.devcarlosalexandre.mylist">Google Play</a>
+    </nav>
   </div>
 </footer>
+
+<script>
+  // Demonstração do tamanho das letras: os mesmos três fatores do app.
+  (function () {
+    var demo = document.getElementById('demo-letras');
+    var botoes = document.querySelectorAll('.segmento button');
+    botoes.forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        demo.style.setProperty('--escala', botao.dataset.escala);
+        botoes.forEach(function (outro) {
+          outro.setAttribute('aria-pressed', outro === botao ? 'true' : 'false');
+        });
+      });
+    });
+  })();
+</script>
 
 </body>
 </html>
