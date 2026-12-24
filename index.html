@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compra do Mês: lista de mercado e promoções</title>
+<meta name="description" content="Lista de mercado e promoções perto de você. Gratuito e sem cadastro.">
+<meta name="theme-color" content="#2A7C5C">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://devcarlosalexandre.github.io/">
+<meta property="og:title" content="Compra do Mês: Lista+Promoções">
+<meta property="og:description" content="Lista de mercado e promoções perto de você. Gratuito e sem cadastro.">
+<style>
+  /* Mesmas cores do app (lib/app/core/theme/tokens.dart). Só tema claro,
+     letra grande e nenhuma altura fixa em texto, como no aplicativo. */
+  :root {
+    --papel: #F8F7F2;
+    --cartao: #FFFFFF;
+    --linha: #E0DBCE;
+    --tinta: #1F2D27;
+    --apoio: #4A5A52;
+    --verde: #256B50;
+    --ambar: #F2B01E;
+    --ambar-sombra: #D4941A;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .miolo { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  .topo { padding: 3rem 0 2.5rem; }
+  .icone {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 22%;
+    box-shadow: 0 6px 18px rgba(31, 45, 39, 0.18);
+  }
+  h1 {
+    margin: 1.5rem 0 0;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .chamada {
+    margin: 0.75rem 0 0;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 68px;
+    margin-top: 1.75rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 15px;
+    background: var(--ambar);
+    box-shadow: 0 4px 0 var(--ambar-sombra);
+    color: var(--tinta);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+  }
+  .botao:hover { filter: brightness(1.04); }
+  .botao:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ambar-sombra); }
+  .nota { margin: 1rem 0 0; color: var(--apoio); }
+
+  .abertura { margin: 0 0 1.5rem; font-size: 1.1rem; }
+  .cartoes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .cartoes li {
+    padding: 1.25rem 1.25rem 1.35rem;
+    border: 1px solid var(--linha);
+    border-radius: 18px;
+    background: var(--cartao);
+  }
+  h2 {
+    margin: 0 0 0.4rem;
+    color: var(--verde);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .cartoes p { margin: 0; }
+  .junto { white-space: nowrap; }
+
+  .rodape {
+    margin-top: 2.5rem;
+    padding: 0.75rem 0 2.5rem;
+    border-top: 1px solid var(--linha);
+    color: var(--apoio);
+  }
+  .rodape a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    color: var(--verde);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .rodape p { margin: 0; }
+
+  a:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
+  .botao:focus-visible { border-radius: 15px; }
+
+  @media (max-width: 30rem) {
+    .topo { padding-top: 2rem; }
+    h1 { font-size: 2.1rem; }
+    .botao { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="miolo">
+    <img class="icone" src="icon.svg" width="108" height="108" alt="">
+    <h1>Compra do Mês</h1>
+    <p class="chamada">Lista de mercado e promoções perto de você. Gratuito e sem cadastro.</p>
+    <a class="botao" href="https://play.google.com/store/apps/details?id=com.devcarlosalexandre.mylist">Baixar na Google Play</a>
+    <p class="nota">Para celulares Android.</p>
+  </div>
+</header>
+
+<main class="miolo">
+  <p class="abertura">Compra do Mês é a sua lista de mercado com as promoções da cidade dentro dela. Você monta a lista, marca o que vai pondo no carrinho e vê o total antes de chegar ao caixa. Gratuito, sem cadastro, e a lista funciona sem internet.</p>
+
+  <ul class="cartoes">
+    <li>
+      <h2>Promoções perto de você</h2>
+      <p>Escolha a sua cidade e veja as promoções dos mercados participantes: preço, loja e validade. Os itens da sua lista que estão em promoção ganham um selo.</p>
+    </li>
+    <li>
+      <h2>Sem susto no caixa</h2>
+      <p>Anote quantidade e preço de cada item e veja o total previsto. No mercado, toque no quadradinho de cada item que for colocando no carrinho, e o app mostra na hora quanto já está no carrinho.</p>
+    </li>
+    <li>
+      <h2>Quanto você gasta por mês</h2>
+      <p>Cada compra terminada fica guardada com data, itens e valor. Veja o total do mês e dos últimos 6 meses.</p>
+    </li>
+    <li>
+      <h2>Fácil de usar no mercado</h2>
+      <p>Letras grandes, com três tamanhos à escolha, e botões com a palavra escrita: Abrir lista, Editar, Excluir, Voltar.</p>
+    </li>
+    <li>
+      <h2>Gratuito e sem cadastro</h2>
+      <p>Sem login, sem conta, sem <span class="junto">e-mail</span>. Suas listas ficam só no seu aparelho. O app se mantém com anúncios.</p>
+    </li>
+  </ul>
+</main>
+
+<footer class="miolo">
+  <div class="rodape">
+    <a href="https://devcarlosalexandre.github.io/mylist-promos/politica-de-privacidade.html">Política de privacidade</a>
+    <p>Compra do Mês é um aplicativo de Dev Carlos Alexandre.</p>
+  </div>
+</footer>
+
+</body>
+</html>

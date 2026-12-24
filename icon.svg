@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<rect width="1024" height="1024" fill="#2A7C5C"/><g transform="translate(503,523) scale(0.93) translate(-512,-512)">
+  <rect x="176" y="162" width="560" height="600" rx="64" fill="#FFFFFF"/>
+  <g stroke="#2A7C5C" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M240 292 l44 42 l92 -98"/>
+    <path d="M240 422 l44 42 l92 -98"/>
+    <path d="M240 552 l44 42 l92 -98"/>
+  </g>
+  <g fill="#CFE0D6">
+    <rect x="412" y="269" width="250" height="46" rx="23"/>
+    <rect x="412" y="399" width="200" height="46" rx="23"/>
+    <rect x="412" y="529" width="140" height="46" rx="23"/>
+  </g>
+  <g transform="translate(500,490) scale(17)">
+    <path d="M3.5 11.2V5A1.5 1.5 0 0 1 5 3.5h6.2c.4 0 .78.16 1.06.44l7.3 7.3a1.5 1.5 0 0 1 0 2.12l-6.2 6.2a1.5 1.5 0 0 1-2.12 0l-7.3-7.3a1.5 1.5 0 0 1-.44-1.06z"
+          fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M3.5 11.2V5A1.5 1.5 0 0 1 5 3.5h6.2c.4 0 .78.16 1.06.44l7.3 7.3a1.5 1.5 0 0 1 0 2.12l-6.2 6.2a1.5 1.5 0 0 1-2.12 0l-7.3-7.3a1.5 1.5 0 0 1-.44-1.06z"
+          fill="#F2B01E" stroke="#D4941A" stroke-width="0.9" stroke-linejoin="round"/>
+    <circle cx="8" cy="8" r="1.5" fill="#FFFFFF"/>
+  </g>
+</g>
+</svg>
